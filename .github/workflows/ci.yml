@@ -173,7 +173,7 @@ jobs:
     name: examples/shop
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Pick the docuconf-go ref
         id: dcref
@@ -187,7 +187,7 @@ jobs:
 
       # The contract meta-schema (spec/cue) lives in docuconf-go.
       - name: Check out docuconf-go
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: docuconf/docuconf-go
           ref: ${{ steps.dcref.outputs.ref }}
@@ -198,7 +198,7 @@ jobs:
           otp-version: "27"
           elixir-version: "1.18"
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
           go-version: stable
           cache: false
